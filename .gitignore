@@ -1,0 +1,27 @@
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# Generated media and databases
+uploads/*
+downloads/*
+vector_db/*
+
+# Backups
+core_backup/
+main_backup.py
+
+# IDE
+.vscode/
+.idea/

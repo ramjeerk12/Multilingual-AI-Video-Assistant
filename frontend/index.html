@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Voxora — AI Video Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">V</span>
+        <span>voxora<span class="brand-dot">.</span><small>VIDEO INTELLIGENCE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#workspace"><span class="nav-icon">▦</span> New analysis</a>
+      <a class="nav-item" href="#results"><span class="nav-icon">◫</span> Results</a>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Your video, understood.</strong>
+          <p>Turn long videos into clear insights in your language.</p>
+        </div>
+        <div class="user-row">
+          <div class="avatar">AI</div>
+          <div><strong>Personal workspace</strong><small>Local environment</small></div>
+          <span class="status-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>New analysis</strong></div>
+        <div class="topbar-right"><span class="secure-pill"><i></i> PRIVATE WORKSPACE</span><div class="top-avatar">U</div></div>
+      </header>
+
+      <section class="hero" id="workspace">
+        <div class="eyebrow"><span class="sparkle">✦</span> MULTILINGUAL AI VIDEO ASSISTANT</div>
+        <h1>Every video has a story.<br><span>Understand every word.</span></h1>
+        <p class="hero-copy">Transcribe, translate and extract meaningful insights from any video — powered by AI and built for every language.</p>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel">
+          <div class="panel-heading">
+            <div><div class="step-label">01 <span>· INPUT SOURCE</span></div><h2>Bring your video</h2></div>
+            <span class="panel-icon">↗</span>
+          </div>
+
+          <div class="source-tabs">
+            <button class="source-tab active" data-source="url">◉ &nbsp; Video URL</button>
+            <button class="source-tab" data-source="file">▤ &nbsp; Upload file</button>
+          </div>
+          <div id="url-source" class="source-content">
+            <label for="source-url">YOUTUBE OR VIDEO LINK</label>
+            <div class="url-input-wrap"><span>↗</span><input id="source-url" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+            <p class="field-hint">Paste a publicly accessible video URL.</p>
+          </div>
+          <div id="file-source" class="source-content hidden">
+            <label>UPLOAD VIDEO OR AUDIO</label>
+            <label class="dropzone" for="video-file" id="dropzone">
+              <span class="upload-symbol">↑</span><strong>Drop your file here, or <em>browse</em></strong>
+              <small>MP4, MKV, MOV, WEBM, MP3, WAV, M4A and more</small>
+              <span class="file-name" id="file-name">No file selected</span>
+            </label>
+            <input id="video-file" type="file" accept="video/*,audio/*" hidden>
+          </div>
+
+          <div class="section-divider"></div>
+          <div class="step-label">02 <span>· LANGUAGE SETTINGS</span></div>
+          <div class="language-grid">
+            <div class="field">
+              <label for="source-language">VIDEO SPOKEN LANGUAGE</label>
+              <select id="source-language">
+                <option value="auto">✦ Auto detect</option>
+                <option value="hi">Hindi</option><option value="en">English</option>
+                <option value="bn">Bengali</option><option value="ta">Tamil</option>
+                <option value="te">Telugu</option><option value="mr">Marathi</option>
+                <option value="gu">Gujarati</option><option value="pa">Punjabi</option>
+                <option value="ur">Urdu</option><option value="es">Spanish</option>
+                <option value="fr">French</option><option value="de">German</option>
+                <option value="ja">Japanese</option><option value="zh">Chinese</option>
+                <option value="ar">Arabic</option><option value="ru">Russian</option>
+                <option value="pt">Portuguese</option><option value="ko">Korean</option>
+                <option value="it">Italian</option><option value="nl">Dutch</option>
+                <option value="tr">Turkish</option><option value="id">Indonesian</option>
+                <option value="vi">Vietnamese</option><option value="th">Thai</option>
+                <option value="sw">Swahili</option>
+              </select>
+              <small>Language spoken in the video</small>
+            </div>
+            <div class="field">
+              <label for="output-language">GENERATE RESULTS IN</label>
+              <select id="output-language">
+                <option>English</option><option>Hindi</option><option>Hinglish</option>
+                <option>Bengali</option><option>Tamil</option><option>Telugu</option>
+                <option>Marathi</option><option>Gujarati</option><option>Punjabi</option>
+                <option>Urdu</option><option>Spanish</option><option>French</option>
+                <option>German</option><option>Japanese</option><option>Chinese</option>
+                <option>Arabic</option><option>Portuguese</option><option>Russian</option>
+                <option>Korean</option><option>Italian</option><option>Dutch</option>
+                <option>Turkish</option>
+              </select>
+              <small>Transcript, summary and AI insights</small>
+            </div>
+          </div>
+
+          <div class="notice"><span>ⓘ</span><p>Auto detect identifies the video's spoken language. Your output language is selected separately.</p></div>
+          <button class="primary-button" id="analyze-btn"><span>✦</span> Analyze video <b>→</b></button>
+          <p class="privacy-note">Your files are processed by your configured AI services.</p>
+          <div class="error-box hidden" id="error-box"></div>
+        </div>
+
+        <div class="panel workflow-panel">
+          <div class="step-label">03 <span>· YOUR AI WORKFLOW</span></div>
+          <h2>From video to insight.</h2>
+          <p class="workflow-intro">One intelligent workflow. Everything you need to understand the content.</p>
+          <div class="workflow-list">
+            <div class="workflow-item"><div class="workflow-icon purple">▤</div><div><strong>Smart transcription</strong><p>Capture the original spoken words.</p></div><span>01</span></div>
+            <div class="workflow-item"><div class="workflow-icon blue">文</div><div><strong>Language translation</strong><p>Convert the transcript into your language.</p></div><span>02</span></div>
+            <div class="workflow-item"><div class="workflow-icon amber">✧</div><div><strong>AI summary & title</strong><p>Understand the big picture faster.</p></div><span>03</span></div>
+            <div class="workflow-item"><div class="workflow-icon green">☷</div><div><strong>Key insights</strong><p>Find actions, decisions and questions.</p></div><span>04</span></div>
+            <div class="workflow-item"><div class="workflow-icon pink">✳</div><div><strong>Chat with your video</strong><p>Ask questions grounded in video content.</p></div><span>05</span></div>
+          </div>
+          <div class="workflow-footer"><span class="pulse-dot"></span> AI pipeline ready <span class="footer-divider">·</span> Multilingual processing</div>
+        </div>
+      </section>
+
+      <section class="processing-panel panel hidden" id="processing-panel">
+        <div class="processing-top"><div><div class="step-label">PROCESSING</div><h2>Making sense of your video</h2><p id="processing-stage">Preparing your analysis...</p></div><div class="loader"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="processing-caption"><span id="processing-status">Queued</span><span>This may take a few minutes for long videos.</span></div>
+      </section>
+
+      <section class="results-section hidden" id="results">
+        <div class="results-heading"><div><div class="eyebrow"><span class="sparkle">✦</span> YOUR VIDEO INTELLIGENCE</div><h2 id="result-title">Analysis results</h2><p>Your video has been transformed into searchable knowledge.</p></div><button class="secondary-button" id="new-analysis">＋ New analysis</button></div>
+        <div class="download-row">
+          <button class="download-button" data-download="report">↓ Complete report</button>
+          <button class="download-button" data-download="transcript">↓ Translation</button>
+          <button class="download-button" data-download="original">↓ Original transcript</button>
+          <button class="download-button" data-download="summary">↓ Summary</button>
+        </div>
+        <div class="result-tabs" role="tablist">
+          <button class="result-tab active" data-tab="summary">Overview</button>
+          <button class="result-tab" data-tab="transcript">Transcript</button>
+          <button class="result-tab" data-tab="actions">Action items</button>
+          <button class="result-tab" data-tab="decisions">Decisions</button>
+          <button class="result-tab" data-tab="questions">Open questions</button>
+          <button class="result-tab" data-tab="chat">Chat with video</button>
+        </div>
+        <div class="result-content">
+          <div class="result-view active" id="view-summary">
+            <div class="summary-card"><div class="content-label">AI-GENERATED SUMMARY</div><div class="content-text" id="summary-text"></div></div>
+            <div class="two-column">
+              <div class="mini-card"><div class="content-label">ORIGINAL LANGUAGE TRANSCRIPT</div><div class="content-text compact" id="original-preview"></div></div>
+              <div class="mini-card"><div class="content-label">TRANSLATED TRANSCRIPT</div><div class="content-text compact" id="translated-preview"></div></div>
+            </div>
+          </div>
+          <div class="result-view" id="view-transcript">
+            <div class="mini-card"><div class="content-label">TRANSLATED TRANSCRIPT</div><pre class="content-text transcript-text" id="transcript-text"></pre></div>
+            <div class="mini-card"><div class="content-label">ORIGINAL TRANSCRIPT</div><pre class="content-text transcript-text" id="original-text"></pre></div>
+          </div>
+          <div class="result-view" id="view-actions"><div class="mini-card"><div class="content-label">ACTION ITEMS</div><pre class="content-text" id="actions-text"></pre></div></div>
+          <div class="result-view" id="view-decisions"><div class="mini-card"><div class="content-label">KEY DECISIONS</div><pre class="content-text" id="decisions-text"></pre></div></div>
+          <div class="result-view" id="view-questions"><div class="mini-card"><div class="content-label">OPEN QUESTIONS</div><pre class="content-text" id="questions-text"></pre></div></div>
+          <div class="result-view" id="view-chat">
+            <div class="chat-card">
+              <div class="chat-header"><div class="chat-orb">✦</div><div><strong>Ask anything about this video</strong><p>Answers are generated using the video's transcript.</p></div><span class="online-label">READY</span></div>
+              <div class="chat-messages" id="chat-messages"><div class="assistant-message">Hello! I've reviewed your video. Ask me about its key ideas, details, decisions or anything discussed in it.</div></div>
+              <form class="chat-form" id="chat-form"><input id="chat-input" placeholder="Ask a question about your video..." autocomplete="off"><button type="submit">Send&nbsp; →</button></form>
+              <p class="chat-disclaimer">AI responses are based on the available transcript and may need verification.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="page-footer"><span>VOXORA <b>·</b> MULTILINGUAL VIDEO INTELLIGENCE</span><span>Built for understanding, not just watching.</span></footer>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
