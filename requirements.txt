@@ -5,6 +5,7 @@ python-multipart
 python-dotenv
 groq
 pydub
+audioop-lts
 yt-dlp
 langchain
 langchain-core
